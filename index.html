@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Structure Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Data Structure Visualizer</h1>
+        <p>Visualize and interact with different data structures</p>
+    </header>
+
+    <main class="container">
+
+        <!-- Data structure navigation -->
+        <nav>
+            <button onclick="selectStructure('array')">
+                Array / Vector
+            </button>
+
+            <button onclick="selectStructure('list')">
+                Linked List
+            </button>
+
+            <button onclick="selectStructure('stack')">
+                Stack
+            </button>
+
+            <button onclick="selectStructure('queue')">
+                Queue
+            </button>
+        </nav>
+
+        <section class="panel">
+
+            <h2 id="structureTitle">Array / Vector</h2>
+
+            <p id="description">
+                Elements stored in indexed positions.
+            </p>
+
+            <!-- User input -->
+            <div class="controls">
+
+                <input type="number" id="value"
+                       placeholder="Enter value">
+
+                <input type="number" id="index"
+                       placeholder="Index" value="0">
+
+                <button id="insertButton" onclick="insertValue()">
+                    Insert
+                </button>
+
+                <button id="removeButton" onclick="removeValue()">
+                    Remove
+                </button>
+
+                <button id="searchButton" onclick="searchValue()">
+                    Search
+                </button>
+
+                <button onclick="peekValue()">Peek</button>
+
+                <button class="secondary" onclick="resetStructure()">
+                    Reset
+                </button>
+
+            </div>
+
+            <!-- Before and after visualization -->
+            <div class="visual-section">
+                <h3>Before Operation</h3>
+                <div id="before" class="visual"></div>
+            </div>
+
+            <div class="visual-section">
+                <h3>Current Structure</h3>
+                <div id="after" class="visual"></div>
+            </div>
+
+            <p id="size">Size: 0</p>
+
+        </section>
+
+        <!-- Complexity information -->
+        <div class="statistics">
+
+            <div class="stat">
+                <h3>Time Complexity</h3>
+                <h2 id="time">--</h2>
+            </div>
+
+            <div class="stat">
+                <h3>Auxiliary Space</h3>
+                <h2 id="space">--</h2>
+            </div>
+
+        </div>
+
+        <!-- Operation information -->
+        <section class="panel">
+            <h3>Operation Log</h3>
+            <pre id="log">Select an operation to begin.</pre>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>CSC 326 - Data Structures Final Project</p>
+        <p>JavaScript graphical demonstration of our C++ project</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
